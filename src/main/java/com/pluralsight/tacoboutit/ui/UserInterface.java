@@ -18,7 +18,7 @@ public class UserInterface {
 
             switch (command) {
                 case "1" -> runOrderScreen();
-                case "0" -> System.out.println("Goodbye! Thanks for visiting Taco-bout-it later.");
+                case "0" -> System.out.println("Goodbye! Thanks for visiting Taco-bout-it.");
                 default -> System.out.println("That isn't a command. Try again.");
             }
         } while (!command.equals("0"));
