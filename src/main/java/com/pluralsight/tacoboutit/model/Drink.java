@@ -30,4 +30,9 @@ public class Drink implements MenuItem {
         }
         return BigDecimal.ZERO;
     }
+
+    @Override
+    public String getReceiptLine() {
+        return size + " " + flavor + " - $" + getPrice();
+    }
 }
