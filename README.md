@@ -15,9 +15,10 @@
 
 ## Screenshots
 
-![The home screen](images/home-screen.png)
+![taco-about-it-diagram.png](images/taco-about-it-diagram.png)
 
 ![Another screen](images/[another-screen].png)
+
 
 ## Interesting code
 
@@ -29,4 +30,4 @@
 
 ## Author
 
-[Your name], Year Up Java Academy
+[Destiny Sandoval], Year Up Java Academy
