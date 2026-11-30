@@ -60,7 +60,6 @@ public class Taco implements MenuItem {
         }
     }
 
-    // Included regular toppings, sauces, and sides
     public void addTopping(String topping) {
         toppings.add(topping);
     }
@@ -73,7 +72,6 @@ public class Taco implements MenuItem {
         sides.add(side);
     }
 
-    // Total cost using BigDecimal addition only (no setScale)
     @Override
     public BigDecimal getPrice() {
         BigDecimal total = getPriceBySize("3.50", "5.00", "8.50");
@@ -105,9 +103,8 @@ public class Taco implements MenuItem {
         return BigDecimal.ZERO;
     }
 
-    // Full taco customization details for order verification and receipt output
     @Override
-    public String getReceiptLine() {
+    public String getReceipt() {
         String receipt = size + " (" + shell + ") - $" + getPrice();
         if (coveredInSalsaAndQueso) {
             receipt = receipt + "\n  Covered in salsa & queso";

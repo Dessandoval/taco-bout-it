@@ -22,7 +22,7 @@ public class Chip implements MenuItem {
     }
 
     @Override
-    public String getReceiptLine() {
+    public String getReceipt() {
         return "Chips & Salsa (" + salsaType + ") - $" + getPrice();
     }
 }

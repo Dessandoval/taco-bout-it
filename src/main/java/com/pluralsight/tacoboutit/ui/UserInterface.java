@@ -54,8 +54,6 @@ public class UserInterface {
         } while (!command.equals("0"));
     }
 
-    // ---------- Input Validation Helpers ----------
-
     private int readInt(String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -68,7 +66,7 @@ public class UserInterface {
         }
     }
 
-    private String readNonEmptyText(String prompt) {
+    private String promptForText(String prompt) {
         while (true) {
             System.out.print(prompt);
             String text = scanner.nextLine().trim();

@@ -30,7 +30,7 @@ public class Order {
         }
         String result = "Current Order:\n";
         for (MenuItem item : items) {
-            result = result + "- " + item.getReceiptLine() + "\n";
+            result = result + "- " + item.getReceipt() + "\n";
         }
         result = result + "Total: $" + getTotal() + "\n";
         return result;
