@@ -65,7 +65,7 @@ public class UserInterface {
         boolean addMeat = true;
         boolean addCheese = true;
         boolean addTopping = true;
-        boolean addingSauce = true;
+        boolean addSauce = true;
 
 
         while (addMeat) {
@@ -110,10 +110,10 @@ public class UserInterface {
             }
         }
 
-        while (addingSauce) {
+        while (addSauce) {
             String choice = promptForString("Add a sauce (y/n): ");
             if (choice.equalsIgnoreCase("n")) {
-                addingSauce = false;
+                addSauce = false;
             } else if (choice.equalsIgnoreCase("y")) {
                 int sauceChoice = promptForInt("Select sauce:", Taco.SAUCES);
                 String sauce = Taco.SAUCES[sauceChoice - 1];
