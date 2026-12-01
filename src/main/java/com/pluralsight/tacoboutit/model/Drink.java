@@ -10,9 +10,11 @@ public class Drink implements MenuItem {
     private static final BigDecimal LARGE_PRICE = new BigDecimal("3.00");
 
     private String size;
+    private String flavor;
 
-    public Drink(String size) {
+    public Drink(String size, String flavor) {
         this.size = size;
+        this.flavor = flavor;
     }
 
     @Override
@@ -31,6 +33,6 @@ public class Drink implements MenuItem {
 
     @Override
     public String getReceipt() {
-        return size + " " + " - $" + getPrice();
+        return size + " " + flavor + " - $" + getPrice();
     }
 }

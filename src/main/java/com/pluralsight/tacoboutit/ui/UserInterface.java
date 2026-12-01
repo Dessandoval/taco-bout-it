@@ -2,11 +2,12 @@ package com.pluralsight.tacoboutit.ui;
 
 import com.pluralsight.tacoboutit.model.Chip;
 import com.pluralsight.tacoboutit.model.Drink;
+import com.pluralsight.tacoboutit.model.MenuItem;
 import com.pluralsight.tacoboutit.model.Order;
 import java.util.Scanner;
 
 public class UserInterface {
-    private Scanner scanner = new Scanner(System.in);
+     static Scanner scanner = new Scanner(System.in);
 
     public void runHomeScreen() {
         String command;
@@ -57,10 +58,13 @@ public class UserInterface {
     }
 
     private void addDrink(Order order) {
-        String size = Drink.SIZES[promptForInt("Select drink size:", Drink.SIZES) - 1];
-        Drink drink = new Drink(size);
+        int sizeChoice = promptForInt("Select drink size:", Drink.SIZES);
+        String size = Drink.SIZES[sizeChoice - 1];
+        String flavor = promptForString("Enter drink flavor: ");
+        Drink drink = new Drink(size, flavor);
         order.addItem(drink);
         System.out.println("Added: " + drink.getReceipt());
+        pressEnterToContinue();
     }
 
     private void addChips(Order order) {
@@ -68,6 +72,7 @@ public class UserInterface {
         Chip chip = new Chip(salsaType);
         order.addItem(chip);
         System.out.println("Added: " + chip.getReceipt());
+        pressEnterToContinue();
     }
 
     private int promptForInt(String heading, String[] options) {
@@ -97,6 +102,12 @@ public class UserInterface {
             }
             System.out.println("Input cannot be empty. Please try again.");
         }
+    }
+
+    public static void pressEnterToContinue() {
+        System.out.println();
+        System.out.print("Press Enter to go back to the menu...");
+        scanner.nextLine();
     }
 
 }
