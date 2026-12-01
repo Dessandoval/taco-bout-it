@@ -54,19 +54,19 @@ public class UserInterface {
         } while (!command.equals("0"));
     }
 
-    private int readInt(String prompt) {
+    private int promptForInt(String prompt) {
         while (true) {
             System.out.print(prompt);
             String input = scanner.nextLine().trim();
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException ignored) {
-                System.out.println("Please enter a valid number.");
+                System.out.println("Please enter a valid number. like 1");
             }
         }
     }
 
-    private String promptForText(String prompt) {
+    private String promptForString(String prompt) {
         while (true) {
             System.out.print(prompt);
             String text = scanner.nextLine().trim();
