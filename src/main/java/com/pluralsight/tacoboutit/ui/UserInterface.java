@@ -1,5 +1,6 @@
 package com.pluralsight.tacoboutit.ui;
 
+import com.pluralsight.tacoboutit.model.Chip;
 import com.pluralsight.tacoboutit.model.Drink;
 import com.pluralsight.tacoboutit.model.Order;
 import java.util.Scanner;
@@ -44,7 +45,7 @@ public class UserInterface {
             switch (command) {
                 case "1" -> System.out.println("TODO: Add Taco");
                 case "2" -> addDrink(order);
-                case "3" -> System.out.println("TODO: Add Chips & Salsa");
+                case "3" -> addChips(order);
                 case "4" -> System.out.println("TODO: Checkout");
                 case "0" -> {
                     order = null;
@@ -60,6 +61,13 @@ public class UserInterface {
         Drink drink = new Drink(size);
         order.addItem(drink);
         System.out.println("Added: " + drink.getReceipt());
+    }
+
+    private void addChips(Order order) {
+        String salsaType = Chip.SALSAS[promptForInt("Select salsa type:", Chip.SALSAS) - 1];
+        Chip chip = new Chip(salsaType);
+        order.addItem(chip);
+        System.out.println("Added: " + chip.getReceipt());
     }
 
     private int promptForInt(String heading, String[] options) {
