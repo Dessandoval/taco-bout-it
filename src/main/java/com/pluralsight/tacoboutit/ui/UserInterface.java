@@ -63,7 +63,7 @@ public class UserInterface {
         String size = Taco.SIZES[sizeChoice - 1];
         Taco taco = new Taco(size, shell);
         boolean addMeat = true;
-        boolean addingCheese = true;
+        boolean addCheese = true;
         boolean addingTopping = true;
         boolean addingSauce = true;
 
@@ -77,6 +77,20 @@ public class UserInterface {
                 String meat = Taco.MEATS[meatChoice - 1];
                 boolean extra = promptForString("Add extra meat (y/n): ").equalsIgnoreCase("y");
                 taco.addMeat(meat, extra);
+            } else {
+                System.out.println("Please enter y or n.");
+            }
+        }
+
+        while (addCheese) {
+            String choice = promptForString("Add a cheese (y/n): ");
+            if (choice.equalsIgnoreCase("n")) {
+                addCheese = false;
+            } else if (choice.equalsIgnoreCase("y")) {
+                int cheeseChoice = promptForInt("Select cheese:", Taco.CHEESES);
+                String cheese = Taco.CHEESES[cheeseChoice - 1];
+                boolean extra = promptForString("Add extra cheese (y/n): ").equalsIgnoreCase("y");
+                taco.addCheese(cheese, extra);
             } else {
                 System.out.println("Please enter y or n.");
             }
