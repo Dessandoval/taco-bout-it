@@ -1,9 +1,7 @@
 package com.pluralsight.tacoboutit.ui;
 
-import com.pluralsight.tacoboutit.model.Chip;
-import com.pluralsight.tacoboutit.model.Drink;
-import com.pluralsight.tacoboutit.model.MenuItem;
-import com.pluralsight.tacoboutit.model.Order;
+import com.pluralsight.tacoboutit.model.*;
+
 import java.util.Scanner;
 
 public class UserInterface {
@@ -44,7 +42,7 @@ public class UserInterface {
             command = scanner.nextLine().trim();
 
             switch (command) {
-                case "1" -> System.out.println("TODO: Add Taco");
+                case "1" -> addTaco(order);
                 case "2" -> addDrink(order);
                 case "3" -> addChips(order);
                 case "4" -> System.out.println("TODO: Checkout");
@@ -55,6 +53,34 @@ public class UserInterface {
                 default -> System.out.println("That isn't a command. Try again.");
             }
         } while (!command.equals("0"));
+    }
+
+    private void addTaco(Order order) {
+        int shellChoice = promptForInt("Select shell:", Taco.SHELLS);
+        String shell = Taco.SHELLS[shellChoice - 1];
+
+        int sizeChoice = promptForInt("Select taco size:", Taco.SIZES);
+        String size = Taco.SIZES[sizeChoice - 1];
+        Taco taco = new Taco(size, shell);
+        boolean addMeat = true;
+        boolean addingCheese = true;
+        boolean addingTopping = true;
+        boolean addingSauce = true;
+
+
+        while (addMeat) {
+            String choice = promptForString("Add a meat (y/n): ");
+            if (choice.equalsIgnoreCase("n")) {
+                addMeat = false;
+            } else if (choice.equalsIgnoreCase("y")) {
+                int meatChoice = promptForInt("Select meat:", Taco.MEATS);
+                String meat = Taco.MEATS[meatChoice - 1];
+                boolean extra = promptForString("Add extra meat (y/n): ").equalsIgnoreCase("y");
+                taco.addMeat(meat, extra);
+            } else {
+                System.out.println("Please enter y or n.");
+            }
+        }
     }
 
     private void addDrink(Order order) {
