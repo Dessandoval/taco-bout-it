@@ -13,16 +13,16 @@ public class Taco implements MenuItem {
     public static final String[] SAUCES = {"salsa verde", "salsa roja", "chipotle", "habanero", "extra hot"};
     public static final String[] SIDES = {"lime wedges", "crema"};
 
-    private String size;
-    private String shell;
+    private final String size;
+    private final String shell;
     private boolean coveredInSalsaAndQueso;
-    private List<String> meats = new ArrayList<>();
-    private List<String> extraMeats = new ArrayList<>();
-    private List<String> cheeses = new ArrayList<>();
-    private List<String> extraCheeses = new ArrayList<>();
-    private List<String> toppings = new ArrayList<>();
-    private List<String> sauces = new ArrayList<>();
-    private List<String> sides = new ArrayList<>();
+    private final List<String> meats = new ArrayList<>();
+    private final List<String> extraMeats = new ArrayList<>();
+    private final List<String> cheeses = new ArrayList<>();
+    private final List<String> extraCheeses = new ArrayList<>();
+    private final List<String> toppings = new ArrayList<>();
+    private final List<String> sauces = new ArrayList<>();
+    private final List<String> sides = new ArrayList<>();
 
     public Taco(String size, String shell) {
         this.size = size;
