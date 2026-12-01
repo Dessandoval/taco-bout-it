@@ -124,7 +124,7 @@ public class UserInterface {
             }
         }
 
-        boolean covered = promptForString("Cover in salsa and queso (y/n): ").equalsIgnoreCase("y");
+        boolean covered = promptForString("Would you like the taco/burrito covered in salsa and queso?  (y/n): ").equalsIgnoreCase("y");
         taco.setCoveredInSalsaAndQueso(covered);
 
         order.addItem(taco);
