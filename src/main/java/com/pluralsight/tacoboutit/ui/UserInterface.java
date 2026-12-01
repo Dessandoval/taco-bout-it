@@ -184,5 +184,4 @@ public class UserInterface {
         System.out.print("Press Enter to go back to the menu...");
         scanner.nextLine();
     }
-
 }
