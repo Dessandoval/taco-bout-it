@@ -1,7 +1,9 @@
 package com.pluralsight.tacoboutit.ui;
 
+
 import com.pluralsight.tacoboutit.model.*;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class UserInterface {
@@ -45,7 +47,7 @@ public class UserInterface {
                 case "1" -> addTaco(order);
                 case "2" -> addDrink(order);
                 case "3" -> addChips(order);
-                case "4" -> System.out.println("TODO: Checkout");
+                case "4" -> checkout(order);
                 case "0" -> {
                     order = null;
                     System.out.println("Order canceled. Back to Home.");
@@ -176,6 +178,26 @@ public class UserInterface {
                 return text;
             }
             System.out.println("Input cannot be empty. Please try again.");
+        }
+    }
+
+    private boolean checkout(Order order) {
+        List<MenuItem> items = order.getItems();
+        boolean hasTaco = false;
+        boolean hasSideOrDrink = false;
+
+        for (MenuItem item : items) {
+            if (item instanceof Taco) {
+                hasTaco = true;
+            } else if (item instanceof Chip || item instanceof Drink) {
+                hasSideOrDrink = true;
+            }
+        }
+
+        if (items.isEmpty() || (!hasTaco && !hasSideOrDrink)) {
+            System.out.println("Your order is empty. Add a taco, chips, or a drink before checking out.");
+            pressEnterToContinue();
+            return false;
         }
     }
 
