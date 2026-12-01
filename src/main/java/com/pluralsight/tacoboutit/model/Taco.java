@@ -59,11 +59,11 @@ public class Taco implements MenuItem {
         }
     }
 
-    public void addTopping(String topping) {
+    public void addTopping(String topping, boolean extra) {
         toppings.add(topping);
     }
 
-    public void addSauce(String sauce) {
+    public void addSauce(String sauce, boolean extra) {
         sauces.add(sauce);
     }
 

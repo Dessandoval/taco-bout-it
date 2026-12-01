@@ -19,7 +19,7 @@ class TacoTest {
         Taco taco = new Taco("Burrito", "flour");
         taco.addMeat("carne asada", true);
         taco.addCheese("cheddar", false);
-        taco.addTopping("cilantro");
+        taco.addTopping("cilantro", extra);
         taco.setCoveredInSalsaAndQueso(true);
 
         assertEquals(new BigDecimal("15.25"), taco.getPrice());

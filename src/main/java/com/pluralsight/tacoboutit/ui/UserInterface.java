@@ -64,7 +64,7 @@ public class UserInterface {
         Taco taco = new Taco(size, shell);
         boolean addMeat = true;
         boolean addCheese = true;
-        boolean addingTopping = true;
+        boolean addTopping = true;
         boolean addingSauce = true;
 
 
@@ -95,6 +95,41 @@ public class UserInterface {
                 System.out.println("Please enter y or n.");
             }
         }
+
+        while (addTopping) {
+            String choice = promptForString("Add another topping (y/n): ");
+            if (choice.equalsIgnoreCase("n")) {
+                addTopping = false;
+            } else if (choice.equalsIgnoreCase("y")) {
+                int toppingChoice = promptForInt("Select topping:", Taco.REGULAR_TOPPINGS);
+                String topping = Taco.REGULAR_TOPPINGS[toppingChoice - 1];
+                boolean extra = promptForString("Add extra topping (y/n): ").equalsIgnoreCase("y");
+                taco.addTopping(topping, extra);
+            } else {
+                System.out.println("Please enter y or n.");
+            }
+        }
+
+        while (addingSauce) {
+            String choice = promptForString("Add a sauce (y/n): ");
+            if (choice.equalsIgnoreCase("n")) {
+                addingSauce = false;
+            } else if (choice.equalsIgnoreCase("y")) {
+                int sauceChoice = promptForInt("Select sauce:", Taco.SAUCES);
+                String sauce = Taco.SAUCES[sauceChoice - 1];
+                boolean extra = promptForString("Add extra sauce (y/n): ").equalsIgnoreCase("y");
+                taco.addSauce(sauce, extra);
+            } else {
+                System.out.println("Please enter y or n.");
+            }
+        }
+
+        boolean covered = promptForString("Cover in salsa and queso (y/n): ").equalsIgnoreCase("y");
+        taco.setCoveredInSalsaAndQueso(covered);
+
+        order.addItem(taco);
+        System.out.println("Added: " + taco.getReceipt());
+        pressEnterToContinue();
     }
 
     private void addDrink(Order order) {
