@@ -31,6 +31,6 @@ public class Drink implements MenuItem {
 
     @Override
     public String getReceipt() {
-        return size + " " + flavor + " - $" + getPrice();
+        return size + " " + " - $" + getPrice();
     }
 }
