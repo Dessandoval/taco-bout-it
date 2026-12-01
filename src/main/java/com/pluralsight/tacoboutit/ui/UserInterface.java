@@ -1,5 +1,6 @@
 package com.pluralsight.tacoboutit.ui;
 
+import com.pluralsight.tacoboutit.model.Drink;
 import com.pluralsight.tacoboutit.model.Order;
 import java.util.Scanner;
 
@@ -42,7 +43,7 @@ public class UserInterface {
 
             switch (command) {
                 case "1" -> System.out.println("TODO: Add Taco");
-                case "2" -> System.out.println("TODO: Add Drink");
+                case "2" -> addDrink();
                 case "3" -> System.out.println("TODO: Add Chips & Salsa");
                 case "4" -> System.out.println("TODO: Checkout");
                 case "0" -> {
@@ -54,12 +55,25 @@ public class UserInterface {
         } while (!command.equals("0"));
     }
 
-    private int promptForInt(String prompt) {
+    private void addDrink(Order order) {
+        String size = Drink.SIZES[promptForInt("Select drink size:", Drink.SIZES) - 1];
+        Drink drink = new Drink(size);
+        order.addItem(drink);
+        System.out.println("Added: " + drink.getReceipt());
+    }
+
+    private int promptForInt(String heading, String[] options) {
         while (true) {
-            System.out.print(prompt);
-            String input = scanner.nextLine().trim();
+            System.out.println(heading);
+            for (int i = 0; i < options.length; i++) {
+                System.out.println((i + 1) + ") " + options[i]);
+            }
             try {
-                return Integer.parseInt(input);
+                int value = Integer.parseInt(promptForString("Enter a number" + options.length + "): "));
+                if (value >= 1 && value <= options.length) {
+                    return value;
+                }
+                System.out.println("That number is invalid. Try again.");
             } catch (NumberFormatException ignored) {
                 System.out.println("Please enter a valid number. like 1");
             }

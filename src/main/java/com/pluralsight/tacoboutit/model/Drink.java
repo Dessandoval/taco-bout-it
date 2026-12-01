@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public class Drink implements MenuItem {
 
-    private static final String[] SIZES = {"Small", "Medium", "Large"};
+    public static final String[] SIZES = {"Small", "Medium", "Large"};
     private static final BigDecimal SMALL_PRICE = new BigDecimal("2.00");
     private static final BigDecimal MEDIUM_PRICE = new BigDecimal("2.50");
     private static final BigDecimal LARGE_PRICE = new BigDecimal("3.00");
