@@ -1,8 +1,10 @@
 package com.pluralsight.tacoboutit.ui;
 
 
+import com.pluralsight.tacoboutit.data.ReceiptWriter;
 import com.pluralsight.tacoboutit.model.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Scanner;
 
@@ -199,6 +201,18 @@ public class UserInterface {
             pressEnterToContinue();
             return false;
         }
+
+        System.out.println("Order Summary:");
+        int itemNumber = 1;
+        BigDecimal orderTotal = BigDecimal.ZERO;
+
+        for (MenuItem item : items) {
+            BigDecimal itemPrice = item.getPrice();
+            orderTotal = orderTotal.add(itemPrice);
+            System.out.println(itemNumber + ") " + item.getReceipt() + " - $" + itemPrice);
+            itemNumber = itemNumber + 1;
+        }
+        System.out.println("Total: $" + orderTotal);
     }
 
     public static void pressEnterToContinue() {
