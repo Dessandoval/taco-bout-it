@@ -43,7 +43,7 @@ public class UserInterface {
 
             switch (command) {
                 case "1" -> System.out.println("TODO: Add Taco");
-                case "2" -> addDrink();
+                case "2" -> addDrink(order);
                 case "3" -> System.out.println("TODO: Add Chips & Salsa");
                 case "4" -> System.out.println("TODO: Checkout");
                 case "0" -> {
@@ -69,7 +69,7 @@ public class UserInterface {
                 System.out.println((i + 1) + ") " + options[i]);
             }
             try {
-                int value = Integer.parseInt(promptForString("Enter a number" + options.length + "): "));
+                int value = Integer.parseInt(promptForString("Enter a number: "));
                 if (value >= 1 && value <= options.length) {
                     return value;
                 }
