@@ -1,4 +1,4 @@
-# [Taco Shop]
+# [Taco-about-it]
 
 [One or two sentences: what the app does and who it's for.]
 
