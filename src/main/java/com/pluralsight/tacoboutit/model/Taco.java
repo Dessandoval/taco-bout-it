@@ -52,7 +52,6 @@ public class Taco implements MenuItem {
         }
     }
 
-    // Premium cheese + optional extra cheese
     public void addCheese(String cheese, boolean extra) {
         cheeses.add(cheese);
         if (extra) {
