@@ -4,14 +4,19 @@
 
 ## Features
 
-- [What a user can do, one line each]
-- [Another feature]
+- Create a Order
+- Add Taco
+- Add Chips And Salsa
+- Add Drink
+- Validate Check out order
+- Confirm or Cancel Order
+- Save receipt
 
 ## How to run it
 
 1. Clone the repository and open it in IntelliJ
 2. Run `[App].java`
-3. [What to type first]
+3. type 1 on home screen to start new order
 
 ## Screenshots
 
