@@ -78,7 +78,7 @@ public class UserInterface {
             } else if (choice.equalsIgnoreCase("y")) {
                 int meatChoice = promptForInt("Select meat:", Taco.MEATS);
                 String meat = Taco.MEATS[meatChoice - 1];
-                boolean extra = promptForString("Add extra meat (y/n): ").equalsIgnoreCase("y");
+                boolean extra = promptForString("Add extra? (y/n): ").equalsIgnoreCase("y");
                 taco.addMeat(meat, extra);
             } else {
                 System.out.println("Please enter y or n.");
@@ -106,7 +106,7 @@ public class UserInterface {
             } else if (choice.equalsIgnoreCase("y")) {
                 int toppingChoice = promptForInt("Select topping:", Taco.REGULAR_TOPPINGS);
                 String topping = Taco.REGULAR_TOPPINGS[toppingChoice - 1];
-                boolean extra = promptForString("Add extra topping (y/n): ").equalsIgnoreCase("y");
+                boolean extra = promptForString("Add extra? (y/n): ").equalsIgnoreCase("y");
                 taco.addTopping(topping, extra);
             } else {
                 System.out.println("Please enter y or n.");
@@ -120,7 +120,7 @@ public class UserInterface {
             } else if (choice.equalsIgnoreCase("y")) {
                 int sauceChoice = promptForInt("Select sauce:", Taco.SAUCES);
                 String sauce = Taco.SAUCES[sauceChoice - 1];
-                boolean extra = promptForString("Add extra sauce (y/n): ").equalsIgnoreCase("y");
+                boolean extra = promptForString("Add extra? (y/n): ").equalsIgnoreCase("y");
                 taco.addSauce(sauce, extra);
             } else {
                 System.out.println("Please enter y or n.");
