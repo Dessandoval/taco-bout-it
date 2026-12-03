@@ -27,10 +27,10 @@ public class ReceiptWriter {
             writer.newLine();
 
             for (MenuItem item : order.getItems()) {
-                BigDecimal itemPrice = item.getPrice();
-                writer.write(item.getReceipt() + " - $" + itemPrice);
-                writer.newLine();
+                writer.write(item.getReceipt());
             }
+            writer.newLine();
+            writer.write("Order Total: " + "$" + order.getTotal());
 
             writer.close();
         } catch (IOException e) {
