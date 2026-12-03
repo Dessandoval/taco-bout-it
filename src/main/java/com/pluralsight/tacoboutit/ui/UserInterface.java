@@ -188,6 +188,11 @@ public class UserInterface {
         boolean hasTaco = false;
         boolean hasSideOrDrink = false;
 
+        System.out.println("=== Order Summary ===");
+        for (MenuItem item : items) {
+            System.out.println(item.getReceipt());
+        }
+
         for (MenuItem item : items) {
             if (item instanceof Taco) {
                 hasTaco = true;
