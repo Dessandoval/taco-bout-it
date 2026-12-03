@@ -92,7 +92,7 @@ public class UserInterface {
             } else if (choice.equalsIgnoreCase("y")) {
                 int cheeseChoice = promptForInt("Select cheese:", Taco.CHEESES);
                 String cheese = Taco.CHEESES[cheeseChoice - 1];
-                boolean extra = promptForString("Add extra cheese (y/n): ").equalsIgnoreCase("y");
+                boolean extra = promptForString("Add extra? (y/n): ").equalsIgnoreCase("y");
                 taco.addCheese(cheese, extra);
             } else {
                 System.out.println("Please enter y or n.");
