@@ -80,6 +80,7 @@ public class UserInterface {
                 String meat = Taco.MEATS[meatChoice - 1];
                 boolean extra = promptForString("Add extra? (y/n): ").equalsIgnoreCase("y");
                 taco.addMeat(meat, extra);
+                addMeat = false;
             } else {
                 System.out.println("Please enter y or n.");
             }
@@ -94,6 +95,7 @@ public class UserInterface {
                 String cheese = Taco.CHEESES[cheeseChoice - 1];
                 boolean extra = promptForString("Add extra? (y/n): ").equalsIgnoreCase("y");
                 taco.addCheese(cheese, extra);
+                addCheese = false;
             } else {
                 System.out.println("Please enter y or n.");
             }
@@ -108,6 +110,7 @@ public class UserInterface {
                 String topping = Taco.REGULAR_TOPPINGS[toppingChoice - 1];
                 boolean extra = promptForString("Add extra? (y/n): ").equalsIgnoreCase("y");
                 taco.addTopping(topping, extra);
+                addTopping = false;
             } else {
                 System.out.println("Please enter y or n.");
             }
@@ -122,6 +125,7 @@ public class UserInterface {
                 String sauce = Taco.SAUCES[sauceChoice - 1];
                 boolean extra = promptForString("Add extra? (y/n): ").equalsIgnoreCase("y");
                 taco.addSauce(sauce, extra);
+                addSauce = false;
             } else {
                 System.out.println("Please enter y or n.");
             }
