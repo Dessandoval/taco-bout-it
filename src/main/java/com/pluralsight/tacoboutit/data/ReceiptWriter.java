@@ -27,6 +27,7 @@ public class ReceiptWriter {
 
             for (MenuItem item : order.getItems()) {
                 writer.write(item.getReceipt());
+                writer.newLine();
             }
             writer.newLine();
             writer.write("Order Total: " + "$" + order.getTotal());

@@ -1,0 +1,9 @@
+Taco-bout-it Receipt
+Date: 20261203-135124
+Burrito bowl
+  Covered in salsa & queso
+  Meats: [carnitas]
+  Extra Meats: [carnitas]
+  Cheeses: [oaxaca]
+  Toppings: [lettuce, radishes]Small coke - $2.00Chips & Salsa (habanero) - $1.50
+Order Total: $18.75
