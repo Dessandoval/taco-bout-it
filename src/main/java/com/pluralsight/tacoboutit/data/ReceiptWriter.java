@@ -6,6 +6,7 @@ import com.pluralsight.tacoboutit.model.Order;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
@@ -26,11 +27,10 @@ public class ReceiptWriter {
             writer.newLine();
 
             for (MenuItem item : order.getItems()) {
-                writer.write(item.getReceipt() + " - $" + String.format("%.2f", item.getPrice()));
+                BigDecimal itemPrice = item.getPrice();
+                writer.write(item.getReceipt() + " - $" + itemPrice);
                 writer.newLine();
             }
-            writer.write("Total: $" + String.format("%.2f", order.getTotal()));
-            writer.newLine();
 
             writer.close();
         } catch (IOException e) {
