@@ -56,7 +56,7 @@ public class UserInterface {
                 }
                 default -> System.out.println("That isn't a command. Try again.");
             }
-        } while (!command.equals("0"));
+        } while (!command.equals("0") && !command.equals("4"));
     }
 
     private void addTaco(Order order) {
