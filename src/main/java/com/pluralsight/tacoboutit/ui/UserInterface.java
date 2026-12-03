@@ -201,6 +201,27 @@ public class UserInterface {
             pressEnterToContinue();
             return false;
         }
+        try {
+            while (true) {
+                String input = promptForString("Enter confirm or cancel: ");
+                if (input.equalsIgnoreCase("Confirm")) {
+                    ReceiptWriter.saveReceipt(order);
+                    System.out.println("Order confirmed and receipt saved.");
+                    pressEnterToContinue();
+                    return true;
+                } else if (input.equalsIgnoreCase("Cancel")) {
+                    System.out.println("Order canceled.");
+                    pressEnterToContinue();
+                    return false;
+                } else {
+                    System.out.println("Type confirm or cancel.");
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Could not complete checkout: " + e.getMessage());
+            pressEnterToContinue();
+            return false;
+        }
     }
 
     public static void pressEnterToContinue() {
