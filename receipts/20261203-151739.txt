@@ -1,0 +1,6 @@
+Taco-bout-it Receipt
+Date: 20261203-151739
+3-Taco Plate corn $7.00
+  Meats: [carnitas]
+
+Order Total: $7.00

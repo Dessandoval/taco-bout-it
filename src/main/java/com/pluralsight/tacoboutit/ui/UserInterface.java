@@ -191,11 +191,6 @@ public class UserInterface {
         boolean hasTaco = false;
         boolean hasSideOrDrink = false;
 
-        System.out.println("=== Order Summary ===");
-        for (MenuItem item : items) {
-            System.out.println(item.getReceipt());
-        }
-
         for (MenuItem item : items) {
             if (item instanceof Taco) {
                 hasTaco = true;
@@ -209,6 +204,12 @@ public class UserInterface {
             pressEnterToContinue();
             return false;
         }
+
+        System.out.println("=== Order Summary ===");
+        for (MenuItem item : items) {
+            System.out.println(item.getReceipt());
+        }
+
         try {
             while (true) {
                 String input = promptForString("Enter confirm or cancel: ");
