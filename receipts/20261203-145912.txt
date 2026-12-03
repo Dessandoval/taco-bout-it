@@ -1,0 +1,13 @@
+Taco-bout-it Receipt
+Date: 20261203-145912
+Burrito corn $16.15
+  Meats: [al pastor]
+  Extra Meats: [al pastor]
+  Cheeses: [oaxaca]
+  Extra Cheeses: [oaxaca]
+  Toppings: [jalapeños]
+  Sauces: [chipotle]
+Small coke - $2.00
+Chips & Salsa (salsa roja) - $1.50
+
+Order Total: $19.65
