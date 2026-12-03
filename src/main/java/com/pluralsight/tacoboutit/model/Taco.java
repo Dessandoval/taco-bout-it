@@ -104,7 +104,7 @@ public class Taco implements MenuItem {
 
     @Override
     public String getReceipt() {
-        String receipt = size + " " + shell + " - $" + getPrice();
+        String receipt = size + " " + shell;
         if (coveredInSalsaAndQueso) {
             receipt = receipt + "\n  Covered in salsa & queso";
         }
