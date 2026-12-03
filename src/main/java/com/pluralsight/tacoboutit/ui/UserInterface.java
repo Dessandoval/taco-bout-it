@@ -4,7 +4,6 @@ package com.pluralsight.tacoboutit.ui;
 import com.pluralsight.tacoboutit.data.ReceiptWriter;
 import com.pluralsight.tacoboutit.model.*;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.Scanner;
 
