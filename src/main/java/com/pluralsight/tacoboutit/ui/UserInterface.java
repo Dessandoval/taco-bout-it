@@ -59,10 +59,10 @@ public class UserInterface {
     }
 
     private void addTaco(Order order) {
-        int shellChoice = promptForInt("Select shell:", Taco.SHELLS);
+        int shellChoice = promptForInt("\nSelect shell:", Taco.SHELLS);
         String shell = Taco.SHELLS[shellChoice - 1];
 
-        int sizeChoice = promptForInt("Select taco size:", Taco.SIZES);
+        int sizeChoice = promptForInt("\nSelect taco size:", Taco.SIZES);
         String size = Taco.SIZES[sizeChoice - 1];
         Taco taco = new Taco(size, shell);
         boolean addMeat = true;
@@ -72,13 +72,13 @@ public class UserInterface {
 
 
         while (addMeat) {
-            String choice = promptForString("Add a meat (y/n): ");
+            String choice = promptForString("\nAdd a meat (y/n): ");
             if (choice.equalsIgnoreCase("n")) {
                 addMeat = false;
             } else if (choice.equalsIgnoreCase("y")) {
-                int meatChoice = promptForInt("Select meat:", Taco.MEATS);
+                int meatChoice = promptForInt("\nSelect meat:", Taco.MEATS);
                 String meat = Taco.MEATS[meatChoice - 1];
-                boolean extra = promptForString("Add extra? (y/n): ").equalsIgnoreCase("y");
+                boolean extra = promptForString("\nAdd extra? (y/n): ").equalsIgnoreCase("y");
                 taco.addMeat(meat, extra);
             } else {
                 System.out.println("Please enter y or n.");
@@ -86,13 +86,13 @@ public class UserInterface {
         }
 
         while (addCheese) {
-            String choice = promptForString("Add a cheese (y/n): ");
+            String choice = promptForString("\nAdd a cheese (y/n): ");
             if (choice.equalsIgnoreCase("n")) {
                 addCheese = false;
             } else if (choice.equalsIgnoreCase("y")) {
-                int cheeseChoice = promptForInt("Select cheese:", Taco.CHEESES);
+                int cheeseChoice = promptForInt("\nSelect cheese:", Taco.CHEESES);
                 String cheese = Taco.CHEESES[cheeseChoice - 1];
-                boolean extra = promptForString("Add extra? (y/n): ").equalsIgnoreCase("y");
+                boolean extra = promptForString("\nAdd extra? (y/n): ").equalsIgnoreCase("y");
                 taco.addCheese(cheese, extra);
             } else {
                 System.out.println("Please enter y or n.");
@@ -100,13 +100,13 @@ public class UserInterface {
         }
 
         while (addTopping) {
-            String choice = promptForString("Add another topping (y/n): ");
+            String choice = promptForString("\nAdd another topping (y/n): ");
             if (choice.equalsIgnoreCase("n")) {
                 addTopping = false;
             } else if (choice.equalsIgnoreCase("y")) {
-                int toppingChoice = promptForInt("Select topping:", Taco.REGULAR_TOPPINGS);
+                int toppingChoice = promptForInt("\nSelect topping:", Taco.REGULAR_TOPPINGS);
                 String topping = Taco.REGULAR_TOPPINGS[toppingChoice - 1];
-                boolean extra = promptForString("Add extra? (y/n): ").equalsIgnoreCase("y");
+                boolean extra = promptForString("\nAdd extra? (y/n): ").equalsIgnoreCase("y");
                 taco.addTopping(topping, extra);
             } else {
                 System.out.println("Please enter y or n.");
@@ -114,42 +114,42 @@ public class UserInterface {
         }
 
         while (addSauce) {
-            String choice = promptForString("Add a sauce (y/n): ");
+            String choice = promptForString("\nAdd a sauce (y/n): ");
             if (choice.equalsIgnoreCase("n")) {
                 addSauce = false;
             } else if (choice.equalsIgnoreCase("y")) {
-                int sauceChoice = promptForInt("Select sauce:", Taco.SAUCES);
+                int sauceChoice = promptForInt("\nSelect sauce:", Taco.SAUCES);
                 String sauce = Taco.SAUCES[sauceChoice - 1];
-                boolean extra = promptForString("Add extra? (y/n): ").equalsIgnoreCase("y");
+                boolean extra = promptForString("\nAdd extra? (y/n): ").equalsIgnoreCase("y");
                 taco.addSauce(sauce, extra);
             } else {
                 System.out.println("Please enter y or n.");
             }
         }
 
-        boolean covered = promptForString("Would you like the taco/burrito covered in salsa and queso?  (y/n): ").equalsIgnoreCase("y");
+        boolean covered = promptForString("\nWould you like the taco/burrito covered in salsa and queso?  (y/n): ").equalsIgnoreCase("y");
         taco.setCoveredInSalsaAndQueso(covered);
 
         order.addItem(taco);
-        System.out.println("Added: " + taco.getReceipt());
+        System.out.println("\nAdded: " + taco.getReceipt());
         pressEnterToContinue();
     }
 
     private void addDrink(Order order) {
-        int sizeChoice = promptForInt("Select drink size:", Drink.SIZES);
+        int sizeChoice = promptForInt("\nSelect drink size:", Drink.SIZES);
         String size = Drink.SIZES[sizeChoice - 1];
-        String flavor = promptForString("Enter drink flavor: ");
+        String flavor = promptForString("\nEnter drink flavor: ");
         Drink drink = new Drink(size, flavor);
         order.addItem(drink);
-        System.out.println("Added: " + drink.getReceipt());
+        System.out.println("\nAdded: " + drink.getReceipt());
         pressEnterToContinue();
     }
 
     private void addChips(Order order) {
-        String salsaType = Chip.SALSAS[promptForInt("Select salsa type:", Chip.SALSAS) - 1];
+        String salsaType = Chip.SALSAS[promptForInt("\nSelect salsa type:", Chip.SALSAS) - 1];
         Chip chip = new Chip(salsaType);
         order.addItem(chip);
-        System.out.println("Added: " + chip.getReceipt());
+        System.out.println("\nAdded: " + chip.getReceipt());
         pressEnterToContinue();
     }
 
@@ -205,11 +205,11 @@ public class UserInterface {
         for (MenuItem item : items) {
             System.out.println(item.getReceipt());
         }
-        System.out.printf("Order Total: $%.2f%n", order.getTotal());
+        System.out.printf("\nOrder Total: $%.2f%n", order.getTotal());
 
         try {
             while (true) {
-                String input = promptForString("Enter confirm or cancel: ");
+                String input = promptForString("\nEnter confirm or cancel: ");
                 if (input.equalsIgnoreCase("Confirm")) {
                     ReceiptWriter.saveReceipt(order);
                     System.out.println("Order confirmed and receipt saved.");

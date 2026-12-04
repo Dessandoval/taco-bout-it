@@ -32,7 +32,7 @@ public class Order {
         for (MenuItem item : items) {
             result = result + "- " + item.getReceipt() + "\n";
         }
-        result = result + "Total: $" + getTotal() + "\n";
+        result = result + "Total: $" + getTotal() + "\n\n";
         return result;
     }
 }
