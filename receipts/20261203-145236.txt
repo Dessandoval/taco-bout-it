@@ -1,7 +1,0 @@
-Taco-bout-it Receipt
-Date: 20261203-145236
-Single Taco corn $5.25
-  Meats: [carne asada]
-  Cheeses: [queso fresco]
-
-Order Total: $5.25

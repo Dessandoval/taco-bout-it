@@ -1,0 +1,12 @@
+Taco-bout-it Receipt
+Date: 20261204-094504
+Single Taco corn $5.55
+  Covered in salsa & queso
+  Meats: [carne asada]
+  Cheeses: [cotija]
+  Extra Cheeses: [cotija]
+  Toppings: [lettuce, onions]
+Small coke - $2.00
+Chips & Salsa (salsa verde) - $1.50
+
+Order Total: $9.05
