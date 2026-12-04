@@ -1,0 +1,9 @@
+Taco-bout-it Receipt
+Date: 20261204-073229
+Burrito corn $19.00
+  Meats: [carne asada, carnitas, pescado]
+  Extra Meats: [carne asada]
+Small coke - $2.00
+Chips & Salsa (salsa verde) - $1.50
+
+Order Total: $22.50
