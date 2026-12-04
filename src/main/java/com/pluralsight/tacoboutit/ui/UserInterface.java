@@ -205,6 +205,7 @@ public class UserInterface {
         for (MenuItem item : items) {
             System.out.println(item.getReceipt());
         }
+        System.out.printf("Order Total: $%.2f%n", order.getTotal());
 
         try {
             while (true) {
